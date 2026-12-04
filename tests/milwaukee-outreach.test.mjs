@@ -15,11 +15,12 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {spawnSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
 const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
 const js=readFileSync(new URL('../modules/milwaukee-outreach.js',import.meta.url),'utf8');
 const research=JSON.parse(readFileSync(new URL('../data/milwaukee-appointment-first-20261105.json',import.meta.url),'utf8'));
 test('new module is valid JavaScript',()=>{
- const r=spawnSync(process.execPath,['--check',new URL('../modules/milwaukee-outreach.js',import.meta.url).pathname],{encoding:'utf8'});
+ const r=spawnSync(process.execPath,['--check',fileURLToPath(new URL('../modules/milwaukee-outreach.js',import.meta.url))],{encoding:'utf8'});
  assert.equal(r.status,0,r.stderr);
 });
 test('all ten original ERP and engagement panes retained',()=>{
